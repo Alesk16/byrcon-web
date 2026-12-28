@@ -14,6 +14,10 @@ Este trabajo empezó en conversación con Claude (claude.ai), sección por secci
 ```
 byrcon-web/
 ├─ index.html            ← Home, completo (se queda en la raíz, es la puerta de entrada del dominio)
+├─ 404.html              ← Página de error 404 personalizada (rutas absolutas desde `/` para Apache ErrorDocument)
+├─ .htaccess             ← Configuración Hostinger (HTTPS, sin www, 404, caché, GZIP, seguridad, 301 desde WordPress)
+├─ robots.txt            ← Reglas de rastreo + referencia al sitemap
+├─ sitemap.xml           ← Mapa de URLs canónicas del sitio
 ├─ pages/
 │  ├─ servicios.html     ← Servicios, completo
 │  ├─ proyectos.html     ← Proyectos, completo

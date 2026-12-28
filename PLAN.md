@@ -52,10 +52,13 @@
 - [x] Accesibilidad: alt en todas las imágenes, foco de teclado visible, `prefers-reduced-motion`, `aria-expanded` en menú y FAQ
 - [x] Performance: lazy loading en todas las imágenes fuera del primer pantallazo
 - [x] Pruebas responsive (auditoría dedicada, 8 fixes aplicados: inputs a 16px, scroll-padding-top, cierre de menú al navegar, zonas táctiles de los puntos, etc.)
-- [ ] Agregar `width`/`height` a las etiquetas `<img>` para evitar salto de layout mientras cargan (CLS)
-- [ ] Opcional: convertir las fotos JPG (165–260 KB) a WebP
+- [x] Agregar `width`/`height` a las etiquetas `<img>` para evitar salto de layout mientras cargan (CLS)
+- [x] Optimizar fotos pesadas del equipo (`eduardo-barrera` y `ney-guerrero` convertidas de PNG ~1.4 MB c/u a JPG ~135 KB c/u, -90% de peso)
+- [x] Archivos técnicos de lanzamiento: `404.html`, `robots.txt`, `sitemap.xml`, `.htaccess` (HTTPS, sin `www`, caché, GZIP, cabeceras de seguridad, 301 base para `/services/`) y metadatos `og:site_name`, `og:locale`, `twitter:card`
+- [x] Auditoría técnica pre-lanzamiento (2026-12-28): `<cite>` en testimonios, viñetas en `privacidad.html`, loop infinito suave en carrusel de aliados, `prefers-reduced-motion` en autoplays, `aria-label` del menú móvil, `.js .bar` fallback sin JS, limpieza de comentarios internos y remoción de `.reveal` en sección inicial de `nosotros.html`
+- [ ] Opcional: convertir las fotos JPG de proyectos (161–255 KB) a WebP
 - [ ] Estrategia de subida a Hostinger sin tumbar el sitio actual (staging o subcarpeta de prueba)
-- [ ] Redirecciones 301 desde los slugs viejos de WordPress (ej. `/services/`) a las páginas nuevas, al momento de subir a Hostinger
+- [ ] Completar redirecciones 301 en `.htaccess` con todos los slugs viejos de WordPress confirmados al momento de subir a Hostinger
 - [ ] Revisar que canonical y `og:url` coincidan con la estructura final de URLs una vez subido (hoy apuntan a `https://byrcon.com.ec/pages/*.html`)
 
 ## Fase 7 — Handoff a Claude Code ✅ ocurrido

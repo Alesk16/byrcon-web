@@ -8,6 +8,12 @@ const nav = document.getElementById('primaryNav');
 const toggle = document.getElementById('menuToggle');
 
 if (toggle && nav) {
+  function closeMenu() {
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Abrir menú');
+  }
+
   toggle.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(open));
@@ -15,17 +21,11 @@ if (toggle && nav) {
   });
 
   nav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    });
+    link.addEventListener('click', closeMenu);
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth >= 900) {
-      nav.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    }
+    if (window.innerWidth >= 900) closeMenu();
   });
 }
 
@@ -96,6 +96,7 @@ if (partnersSlider) {
   const pDotsWrap = document.getElementById('partnersDots');
   const pTotalReal = 11; // logos reales; los últimos 3 items del strip son copias para el loop
   let pCurrent = 0;
+  let pPos = 0;
   let pTimer = null;
 
   for (let i = 0; i < pTotalReal; i++) {
@@ -114,20 +115,52 @@ if (partnersSlider) {
   }
 
   function pRender() {
-    pStrip.style.transform = `translateX(${-pCurrent * pStepWidth()}px)`;
+    pStrip.style.transform = `translateX(${-pPos * pStepWidth()}px)`;
+  }
+
+  function pSnapToStart() {
+    pStrip.style.transition = 'none';
+    pPos = 0;
+    pRender();
+    void pStrip.offsetWidth;
+    pStrip.style.transition = '';
   }
 
   function pGoTo(index) {
+    if (pPos === pTotalReal) pSnapToStart();
     pDots[pCurrent].classList.remove('is-active');
     pCurrent = (index + pTotalReal) % pTotalReal;
+    pPos = pCurrent;
     pDots[pCurrent].classList.add('is-active');
     pRender();
     pRestartAutoplay();
   }
 
+  function pNext() {
+    if (pPos === pTotalReal) pSnapToStart();
+    pDots[pCurrent].classList.remove('is-active');
+    if (pCurrent === pTotalReal - 1 && !prefersReducedMotion) {
+      pCurrent = 0;
+      pPos = pTotalReal;
+    } else {
+      pCurrent = (pCurrent + 1) % pTotalReal;
+      pPos = pCurrent;
+    }
+    pDots[pCurrent].classList.add('is-active');
+    pRender();
+    pRestartAutoplay();
+  }
+
+  pStrip.addEventListener('transitionend', (e) => {
+    if (e.propertyName === 'transform' && pPos === pTotalReal) {
+      pSnapToStart();
+    }
+  });
+
   function pRestartAutoplay() {
     clearInterval(pTimer);
-    pTimer = setInterval(() => pGoTo(pCurrent + 1), 3500);
+    if (prefersReducedMotion) return;
+    pTimer = setInterval(pNext, 3500);
   }
 
   window.addEventListener('resize', pRender);
@@ -152,7 +185,7 @@ if (partnersSlider) {
     partnersSlider.classList.remove('is-dragging');
     const diff = e.clientX - pStartX;
     if (Math.abs(diff) > 30) {
-      diff < 0 ? pGoTo(pCurrent + 1) : pGoTo(pCurrent - 1);
+      diff < 0 ? pNext() : pGoTo(pCurrent - 1);
     } else {
       pRestartAutoplay();
     }

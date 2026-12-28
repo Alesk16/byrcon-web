@@ -90,6 +90,7 @@ if (testiSlider) {
 
   function restartAutoplay() {
     clearInterval(timer);
+    if (typeof prefersReducedMotion !== 'undefined' && prefersReducedMotion) return;
     timer = setInterval(() => goTo(current + 1), 6000);
   }
 

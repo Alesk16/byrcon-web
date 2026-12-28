@@ -1,0 +1,59 @@
+# =========================================================
+# BYRCON (byrcon.com.ec) — Configuración Apache / Hostinger
+# =========================================================
+
+# Desactivar listado de directorios
+Options -Indexes
+
+# Página de error 404 personalizada
+ErrorDocument 404 /404.html
+
+# -------- Redirecciones HTTPS, dominio canónico y WordPress --------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Forzar HTTPS y dominio sin www (coincide con canonical y og:url)
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\.byrcon\.com\.ec$ [NC]
+  RewriteRule ^(.*)$ https://byrcon.com.ec/$1 [R=301,L]
+
+  # Redirecciones 301 desde slugs antiguos de WordPress
+  # Confirmado en auditoría del sitio anterior:
+  RewriteRule ^services/?$ /pages/servicios.html [R=301,L,NC]
+
+  # Descomentar o ajustar según los slugs exactos indexados en Google antes de migrar:
+  # RewriteRule ^projects/?$ /pages/proyectos.html [R=301,L,NC]
+  # RewriteRule ^proyectos/?$ /pages/proyectos.html [R=301,L,NC]
+  # RewriteRule ^servicios/?$ /pages/servicios.html [R=301,L,NC]
+  # RewriteRule ^about-us/?$ /pages/nosotros.html [R=301,L,NC]
+  # RewriteRule ^nosotros/?$ /pages/nosotros.html [R=301,L,NC]
+  # RewriteRule ^sobre-nosotros/?$ /pages/nosotros.html [R=301,L,NC]
+  # RewriteRule ^contact/?$ /index.html#contacto [R=301,L,NC,NE]
+  # RewriteRule ^contacto/?$ /index.html#contacto [R=301,L,NC,NE]
+</IfModule>
+
+# -------- Cabeceras básicas de seguridad --------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# -------- Compresión GZIP --------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/xml image/svg+xml
+</IfModule>
+
+# -------- Caché de navegador --------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>
